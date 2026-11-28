@@ -266,4 +266,44 @@ Item :
     +25% Attack +25% Defense. 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-    
+Controller Method Karakter di Battle.java
+
+Giliran Player:
+    `jack.attack(enemy)` untuk menyerang musuh dengan serangan biasa.
+    `jack.useSkill()` untuk mengaktifkan skill "Saya Akan Lawan"
+    `jack.dodge()` untuk menghindar.
+    `jack.isSkillReady()` untuk mengecek apakah skill sudah siap dipakai.
+    `jack.getSkillCooldown()` untuk menampilkan sisa turn cooldown skill di menu.
+
+Giliran Musuh:
+    `enemy.act(jack)` untuk menjalankan aksi musuh.
+
+Akhir Ronde & Transisi Boss:
+    `jack.endRound()` untuk trigger efek akhir ronde pada Jack (Bleed, Burn, pengurangan cooldown).
+    `enemy.endRound()` untuk trigger efek akhir ronde pada musuh (Regen, dll).
+    `boss.hasNextPhase()` untuk cek apakah Boss masih memiliki fase berikutnya saat HP habis.
+    `boss.transitionToNextPhase()` untuk mengubah Boss ke fase berikutnya dan mengembalikan `ActionResult`.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ActionResult Aksi Karakter BattleLog.java
+ActionResult ini dibuat untuk membawa data hasil aksi agar BattleLog.java bisa menampilkan teksnya.
+
+Untuk menampilkan `ActionResult` untuk `BattleLog.java`
+    `r.type()` untuk mengetahui jenis kejadian yang baru terjadi.
+    `r.actorName()` untuk menampilkan nama karakter yang melakukan aksi.
+    `r.targetName()` untuk menampilkan nama target (bisa `null`).
+    `r.damage()` untuk menampilkan jumlah damage yang masuk.
+    `r.heal()` untuk menampilkan jumlah HP yang pulih (dari Liontin Hijau atau Regen).
+    `r.appliedEffect()` untuk menampilkan nama efek yang baru aktif (`"AtkBuff"`, `"Regen"`, `"Bleed"`, `"Burn"`, atau `null`).
+
+Daftar Nilai `r.type()`:
+    `"ATTACK"` untuk kondisi serangan biasa berhasil mengenai target.
+    `"SKILL"` untuk kondisi Jack mengaktifkan buff "Saya Akan Lawan".
+    `"SKILL_COOLDOWN"` untuk kondisi Jack gagal memakai skill karena masih cooldown.
+    `"DODGE_READY"` untuk kondisi Jack memilih aksi Dodge.
+    `"DODGED"` untuk kondisi serangan musuh berhasil dihindari Jack.
+    `"REGEN"` untuk kondisi Penyihir mengaktifkan efek Regen.
+    `"END_ROUND"` untuk kondisi damage/heal dari efek di akhir ronde.
+    `"BOSS_PHASE"` untuk kondisi Raja Iblis berubah ke Fase 2.
+

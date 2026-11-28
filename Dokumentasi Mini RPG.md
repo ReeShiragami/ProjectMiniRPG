@@ -307,3 +307,21 @@ Daftar Nilai `r.type()`:
     `"END_ROUND"` untuk kondisi damage/heal dari efek di akhir ronde.
     `"BOSS_PHASE"` untuk kondisi Raja Iblis berubah ke Fase 2.
 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Method Status untuk `jack` dan `enemy`:
+    `karakter.isAlive()` untuk mengecek apakah karakter masih hidup (`true` jika HP > 0, `false` jika mati).
+    `karakter.getName()` untuk mengambil nama karakter.
+    `karakter.getHp()` untuk mengambil sisa HP karakter saat ini.
+    `karakter.getMaxHp()` untuk mengambil batas maksimal HP karakter.
+    `karakter.heal(jumlah)` untuk memulihkan HP karakter (misal `jack.heal(jack.getMaxHp())` untuk isi penuh HP).
+    `karakter.getAtk()` untuk mengambil nilai ATK dasar karakter.
+    `karakter.getDef()` untuk mengambil nilai DEF karakter.
+    `karakter.getEffectiveAtk()` untuk mengambil nilai ATK saat ini.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+METHOD YANG GAUSAH DIPANGGIL / Method Internal
+    `takeDamage(...)` sudah dipanggil otomatis di dalam `attack()` dan `act()`.
+    `addEffect(...)` sudah dipanggil otomatis oleh `useSkill()` dan `enemy.act()`.
+    Semua class di package `rpg.effect` (`AtkBuff`, `Bleed`, `Burn`, `Regen`) berjalan otomatis lewat `endRound()`. Tidak usah dipanggil.

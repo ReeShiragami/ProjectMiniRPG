@@ -1,4 +1,4 @@
-package story;
+package rpg.story;
 
 import java.util.function.Consumer;
 

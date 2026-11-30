@@ -3,13 +3,13 @@ package data;
 import java.util.ArrayList;
 import java.util.List;
 
-import story.BattleRunner;
-import story.BattleScene;
-import story.DialogueScene;
-import story.EndingScene;
-import story.RewardScene;
-import story.Scene;
-import story.StoryView;
+import rpg.story.BattleRunner;
+import rpg.story.BattleScene;
+import rpg.story.DialogueScene;
+import rpg.story.EndingScene;
+import rpg.story.RewardScene;
+import rpg.story.Scene;
+import rpg.story.StoryView;
 
 public final class StoryFactory {
     private StoryFactory() { }

@@ -1,4 +1,4 @@
-package story;
+package rpg.story;
 
 import java.util.ArrayList;
 import java.util.List;

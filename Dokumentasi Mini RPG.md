@@ -170,26 +170,26 @@ Stats dasar meliputi HP, Defense, dan ATK.
 
 Rancangan Arsitektur
 rpg/
- ├─ model/
- │   ├─ Character (abstract)  ← hp, def, atk, effects, endRound(), takeDamage(), heal()
- │   ├─ Player
- │   ├─ Enemy                 ← daftar Action + EnemyBehavior (data, bukan subclass per musuh)
- │   └─ Boss, BossPhase (PhaseOne, PhaseTwo)
  ├─ action/
- │   ├─ Action (interface), BasicAttack, Dodge
+ │   ├─ Action (interface) → BasicAttack, Dodge
  │   ├─ ClawAttack (peluang Bleed), FlameAttack (peluang Burn)
  │   └─ Skill (abstract) → SayaAkanLawan, SelfRegen
+ ├─ ai/         EnemyBehavior (interface) → AlwaysAttack, RegenChance(0.4)
+ ├─ battle/     Battle, DamageFormula (interface) →  PercentageReduction
+ │              ActionChooser, BattleLog, BalanceSimulator
+ ├─ data/        PlayerFactory, EnemyFactory
  ├─ effect/
  │   ├─ StatusEffect (abstract) → AtkBuff, Regen
  │   ├─ DamageOverTime (abstract) → Burn, Bleed
  │   ├─ Regen
  │   └─ AtkBuff
  ├─ item/       Item (abstract) → ZirahBesiRingan, LiontinHijau, RunePahlawan
- ├─ ai/         EnemyBehavior (interface) → AlwaysAttack, RegenChance(0.4)
- ├─ battle/     Battle, DamageFormula (interface) →  PercentageReduction
- │              ActionChooser, BattleLog, BalanceSimulator
+ ├─ model/
+ │   ├─ Character (abstract)  ← hp, def, atk, effects, endRound(), takeDamage(), heal()
+ │   ├─ Player
+ │   ├─ Enemy                 ← daftar Action + EnemyBehavior (data, bukan subclass per musuh)
+ │   └─ Boss, BossPhase (PhaseOne, PhaseTwo)
  ├─ story/      Scene (interface) → DialogueScene, BattleScene, RewardScene, EndingScene
- ├─ data/        PlayerFactory, EnemyFactory
  └─ Main.java
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -248,7 +248,7 @@ Build Character :
 
 Formula :
 Final Damage : Attack Lawan x Damage Reduction
-Final Damahe : Attack Lawan x 100 / 100 + def
+Final Damage : Attack Lawan x 100 / 100 + def
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -257,13 +257,13 @@ Final Damahe : Attack Lawan x 100 / 100 + def
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Item : 
     Zirah besi ringan. 
-    +60% Defense.
+    +40 Defense.
 
     Liontin Hijau 
-    Ketika Jack berhasil melakukan Dodge serangan akan merestorasi MAX 20% HPnya
+    Ketika Jack berhasil melakukan Dodge serangan akan merestorasi MAX 90 HP.
 
     Rune Pahlawan 
-    +25% Attack +25% Defense. 
+    +15 Attack +15 Defense. 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Controller Method Karakter di Battle.java

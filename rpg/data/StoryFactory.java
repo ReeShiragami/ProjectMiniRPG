@@ -1,4 +1,4 @@
-package data;
+package rpg.data;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,7 +59,7 @@ public final class StoryFactory {
             "Sang Penjaga : Percayalah ini akan membantumu.",
             "Jack : Baiklah. Akan kuambil."), view));
 
-        s.add(new RewardScene(ItemFactory.ZIRAH_BESI_RINGAN, ItemFactory.zirahBesiRingan(),
+        s.add(new RewardScene(ItemsFactory.ZIRAH_BESI_RINGAN, ItemsFactory.zirahBesiRingan(),
             lines("Jack mengambil zirah besi ringan dari pos penjaga."), view));
 
         s.add(new DialogueScene(lines(
@@ -100,7 +100,7 @@ public final class StoryFactory {
                 "Jack : (Memenggal Kepalanya)"),
             battle, view));
 
-        s.add(new RewardScene(ItemFactory.LIONTIN_HIJAU, ItemFactory.liontinHijau(),
+        s.add(new RewardScene(ItemsFactory.LIONTIN_HIJAU, ItemsFactory.liontinHijau(),
             lines("Sepersekian detik kemudian jasad sang penyihir menjadi asap hitam, perlahan menghilang dengan sendirinya. Ia meninggalkan sebuah liontin dengan batu berwarna hijau di tengahnya. Jack mengambilnya."), view));
 
         s.add(new DialogueScene(lines(
@@ -122,7 +122,7 @@ public final class StoryFactory {
                 "Jack : Dasar tidak sopan."),
             battle, view));
 
-        s.add(new RewardScene(ItemFactory.RUNE_PAHLAWAN, ItemFactory.runePahlawan(),
+        s.add(new RewardScene(ItemsFactory.RUNE_PAHLAWAN, ItemsFactory.runePahlawan(),
             lines(
                 "Jack menyelesaikan pertempuran tersebut. Di depan gua terdapat sebuah rune berkilau yang tergeletak membisu.",
                 "Itu adalah rune yang sama seperti yang ia berikan kepada Fuafua, anaknya."), view));

@@ -6,10 +6,11 @@ import rpg.model.BossPhase;
 import rpg.model.Enemy;
 
 public final class EnemyFactory {
-    private EnemyFactory() { }
+    private EnemyFactory() {
+    }
 
     public static Enemy sangPenjaga() {
-        return new Enemy("Sang Penjaga", 150, 60, 60, 0.0, 0.0, 0.0, 0);
+        return new Enemy("Sang Penjaga", 200, 60, 30, 0.0, 0.0, 0.0, 0);
     }
 
     public static Enemy mayatHidup() {
@@ -17,11 +18,11 @@ public final class EnemyFactory {
     }
 
     public static Enemy penyihir() {
-        return new Enemy("Penyihir Menara", 250, 90, 40, 0.40, 0.0, 0.0, 0);
+        return new Enemy("Penyihir Menara", 200, 60, 0, 0.40, 0.0, 0.0, 0);
     }
 
     public static Enemy beruangBesarCokelat() {
-        return new Enemy("Beruang Besar Cokelat", 300, 90, 60, 0.0, 0.40, 0.0, 0);
+        return new Enemy("Beruang Besar Cokelat", 250, 70, 40, 0.0, 0.40, 0.0, 0);
     }
 
     public static Boss rajaIblis() {

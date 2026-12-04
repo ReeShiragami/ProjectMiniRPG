@@ -20,7 +20,7 @@ public class ConsoleStoryView implements StoryView {
         System.out.println();
         for (String line : lines) System.out.println(line);
         if (waitForEnter) {
-            System.out.print("   [Enter untuk lanjut]");
+            System.out.print("[Enter untuk lanjut]");
             in.nextLine();
         }
     }
